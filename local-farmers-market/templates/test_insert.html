@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat local Eat fresh</title>
+    <style>
+        /* Основные стили */
+        body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8e1; /* Светлый оранжевый фон */
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.3s ease;
+}
+
+header {
+    background-color: #ff9800; /* Ярко-оранжевый */
+    color: white;
+    padding: 10px 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    display: flex;
+    padding: 20px;
+}
+
+aside.filters {
+    width: 200px;
+    padding: 20px;
+    background-color: #ffcc80; /* Светлый оранжевый */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.product-list {
+    flex-grow: 1;
+    margin-left: 20px;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.product-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+    border: 2px solid #4caf50; /* Зеленая рамка */
+}
+
+.product-card img {
+    width: 250px; /* Единый размер изображений */
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    background-color: #ffecb3; /* Светлый желто-оранжевый */
+}
+
+.add-to-cart {
+    background-color: #4caf50; /* Зеленая кнопка */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.add-to-cart:hover {
+    background-color: #388e3c; /* Более насыщенный зеленый при наведении */
+}
+
+.recommendations .product-card {
+    flex: 1 0 200px;
+    padding: 10px;
+    box-shadow: none;
+}
+
+.reviews {
+    background-color: #ffe0b2; /* Светло-оранжевый */
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border: 1px solid #ff9800;
+    border-radius: 5px;
+}
+
+/* Темная тема */
+body.dark-theme {
+    background-color: #2e2e2e;
+    color: white;
+}
+
+body.dark-theme header {
+    background-color: #e65100; /* Темно-оранжевый */
+}
+
+body.dark-theme .filters {
+    background-color: #4e342e; /* Темный цвет для фильтров */
+    color: white;
+}
+
+body.dark-theme .product-card {
+    background-color: #3e2723; /* Темный фон карточек */
+    color: white;
+    border: 2px solid #ff9800; /* Яркая оранжевая рамка */
+}
+
+body.dark-theme .reviews {
+    background-color: #3e2723;
+}
+
+/* Фильтры */
+input[type="range"] {
+    width: 100%;
+    accent-color: #ff9800; /* Оранжевый цвет ползунка */
+}
+
+#price-range {
+    font-weight: bold;
+    color: #4caf50; /* Зеленый */
+}
+
+/* Анимация */
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.add-to-cart {
+    animation: bounce 0.5s ease;
+}
+.footer-logo {
+    text-align: center; /* Центрируем логотип */
+    margin-top: 20px;  /* Отступ сверху */
+}
+
+.footer-logo img {
+    width: 150px; /* Ширина логотипа */
+    height: auto; /* Автоматическая высота для сохранения пропорций */
+    border-radius: 10px; /* Скругленные углы (опционально) */
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eat local Eat fresh</h1>
+        <div class="theme-switcher">
+            <button id="toggle-theme" onclick="window.location.href='/admin.html'">ADMIN</button>
+
+            <button id="cart-button" onclick="window.location.href='delivery.html'">Корзина</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="filters">
+            <h3>Категории</h3>
+            <label><input type="checkbox"> Овощи</label>
+            <label><input type="checkbox"> Фрукты</label>
+            <h3>Цена</h3>
+            <input type="range" min="100" max="2000" step="50">
+            <p>Цена: <span id="price-range">100 - 2000</span></p>
+        </aside>
+
+        <main class="product-list">
+            <h2>Популярные товары</h2>
+            <div class="products">
+                <!-- Овощи -->
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2024/7/25/9cb58dab-0a52-4278-aeae-258eae05ab6e/M_2137713_1.png" alt="Огурцы">
+                    <h3>Огурцы</h3>
+                    <p>Свежие огурцы</p>
+                    <p class="price">₸ 500</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/29795aad-58bd-44de-9a19-f03acbb59ab0/M_2163476_1.jpg" width="100px" alt="Помидоры">
+                    <h3>Помидоры</h3>
+                    <p>Сочные помидоры</p>
+                    <p class="price">₸ 700</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/5bd7fafa-fb0d-410f-afd8-5fa64e346ea6/M_2103984_1.jpeg" alt="Картофель">
+                    <h3>Картофель</h3>
+                    <p>Вкусный картофель</p>
+                    <p class="price">₸ 600</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/79bb13d9-431a-41e6-b600-1e221348436f/M_2113996_1.jpg" alt="Морковь">
+                    <h3>Морковь</h3>
+                    <p>Свежая морковь</p>
+                    <p class="price">₸ 450</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/ddde5d1b-7105-4a3b-a09c-8ef6ecf3ed6f/M_2159392_1.jpg" alt="Кабачок">
+                    <h3>Кабачок</h3>
+                    <p>Зеленый кабачок</p>
+                    <p class="price">₸ 550</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/a225416c-3993-4e16-98aa-1c360766ac2c/M_2107650_1.jpg" alt="Лук">
+                    <h3>Лук</h3>
+                    <p>Репчатый лук</p>
+                    <p class="price">₸ 300</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2023/5/12/29067bee-d93d-4410-8389-666dd3895817/M_2105672_1.jpg" alt="Чеснок">
+                    <h3>Чеснок</h3>
+                    <p>Острий чеснок</p>
+                    <p class="price">₸ 400</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2024/10/11/3f325978-a931-4287-8b77-0dc29015b4da/M_2188055_1.png" alt="Брокколи">
+                    <h3>Брокколи</h3>
+                    <p>Питательная брокколи</p>
+                    <p class="price">₸ 800</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <!-- Фрукты -->
+                <div class="product-card">
+                    <img src="https://image.globus.ru/web/62/91/2996291.jpg" alt="Яблоки">
+                    <h3>Яблоки</h3>
+                    <p>Сочные яблоки</p>
+                    <p class="price">₸ 900</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://cdn.pixabay.com/photo/2018/01/29/22/56/bananas-3117509_1280.jpg" alt="Бананы">
+                    <h3>Бананы</h3>
+                    <p>Спелые бананы</p>
+                    <p class="price">₸ 1000</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=9abbe3c80fbb9be92a09129130f03c4e_l-5332625-images-thumbs&ref=rim&n=13&w=1000&h=1000" alt="Апельсины">
+                    <h3>Апельсины</h3>
+                    <p>Свежие апельсины</p>
+                    <p class="price">₸ 1100</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                                <!-- Овощи -->
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2024/7/25/9cb58dab-0a52-4278-aeae-258eae05ab6e/M_2137713_1.png" alt="Огурцы">
+                    <h3>Огурцы</h3>
+                    <p>Свежие огурцы, отличные для салатов</p>
+                    <p class="price">₸ 400</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://main-cdn.sbermegamarket.ru/big2/hlr-system/772/685/856/112/106/100061302371b0.jpg" alt="Помидоры">
+                    <h3>Помидоры</h3>
+                    <p>Сочные помидоры для ваших блюд</p>
+                    <p class="price">₸ 600</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://main-cdn.sbermegamarket.ru/big2/hlr-system/257/313/161/914/104/1/100038838224b0.jpg" alt="Картошка">
+                    <h3>Картошка</h3>
+                    <p>Картошка для всех ваших рецептов</p>
+                    <p class="price">₸ 350</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/79bb13d9-431a-41e6-b600-1e221348436f/M_2113996_1.jpg" alt="Морковь">
+                    <h3>Морковь</h3>
+                    <p>Свежая морковь, идеальна для салатов</p>
+                    <p class="price">₸ 450</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://cdn.vseinstrumenti.ru/img/cats/180259.jpg" alt="Капуста">
+                    <h3>Капуста</h3>
+                    <p>Капуста для ваших борщей и салатов</p>
+                    <p class="price">₸ 500</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://cdn.metro-cc.ru/ru/ru_pim_158855001001_01.png" alt="Перец">
+                    <h3>Перец</h3>
+                    <p>Свежий перец для блюд и салатов</p>
+                    <p class="price">₸ 700</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2022/6/1/a225416c-3993-4e16-98aa-1c360766ac2c/M_2107650_1.jpg" alt="Лук">
+                    <h3>Лук</h3>
+                    <p>Лук для разнообразных блюд</p>
+                    <p class="price">₸ 300</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://minio.clevermart.kz/food/images/2023/5/12/29067bee-d93d-4410-8389-666dd3895817/M_2105672_1.jpg" alt="Чеснок">
+                    <h3>Чеснок</h3>
+                    <p>Чеснок для приправ и соусов</p>
+                    <p class="price">₸ 350</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+
+                <!-- Фрукты -->
+                <div class="product-card">
+                    <img src="https://svetofornadom.ru/upload/iblock/220/kv09u7s9q18jzo9aqw0bgmjfexhced1k/apples.jpg" alt="Яблоки">
+                    <h3>Яблоки</h3>
+                    <p>Сочные и сладкие яблоки для перекуса</p>
+                    <p class="price">₸ 800</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://main-cdn.sbermegamarket.ru/big1/hlr-system/173/364/045/914/102/1/100038835456b0.jpg" alt="Бананы">
+                    <h3>Бананы</h3>
+                    <p>Спелые бананы, отличные для смузи</p>
+                    <p class="price">₸ 900</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://svetofornadom.ru/upload/iblock/e78/wseg1juv83pnavjutx1tut08iwgj44br/phpdptLIr_Proekt_moj_lyubimyj_frukt_apelsin_html_c1f01aa0f5004d29.jpg" alt="Апельсины">
+                    <h3>Апельсины</h3>
+                    <p>Свежие апельсины для сока</p>
+                    <p class="price">₸ 1000</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://img3.procvetok.com/c4/89/c489bbddc54a09741ead7ad7bafb048a.jpg" alt="Груши">
+                    <h3>Груши</h3>
+                    <p>Сочные груши для десертов</p>
+                    <p class="price">₸ 850</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=7ba03b29e7438b6e74408a644629f7cb_l-8453627-images-thumbs&n=13" alt="Вишня">
+                    <h3>Вишня</h3>
+                    <p>Сладкая вишня, отличная для пирогов</p>
+                    <p class="price">₸ 1200</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://1atelie.ru/assets/media/images/300/3fa/d37/resize/1000/1000/22829.jpg" alt="Персики">
+                    <h3>Персики</h3>
+                    <p>Мягкие персики для летних десертов</p>
+                    <p class="price">₸ 1100</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=8495c35f6170315f4c02b23e5d3e7e26_l-4575864-images-thumbs&n=13" alt="Киви">
+                    <h3>Киви</h3>
+                    <p>Экзотический киви для салатов и десертов</p>
+                    <p class="price">₸ 950</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+                <div class="product-card">
+                    <img src="https://avatars.mds.yandex.net/i?id=3eefa2e5bef9e45d2dba12af591fd5e6_l-5261679-images-thumbs&n=13" alt="Арбуз">
+                    <h3>Арбуз</h3>
+                    <p>Освежающий арбуз для жарких летних дней</p>
+                    <p class="price">₸ 1500</p>
+                    <button class="add-to-cart">Добавить в корзину</button>
+                </div>
+   </div> <!-- Конец секции товаров -->
+                  </div> <!-- Конец контейнера продуктов -->
+
+        <!-- Подвал -->
+        <footer>
+    <div class="footer-container">
+        <div class="footer-links">
+            <h4>Навигация</h4>
+            <ul>
+                <li><a href="#"><i class="fas fa-info-circle"></i> О нас</a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> Контакты</a></li>
+                <li><a href="#"><i class="fas fa-user-shield"></i> Политика конфиденциальности</a></li>
+                <li><a href="#"><i class="fas fa-clipboard-list"></i> Условия использования</a></li>
+            </ul>
+        </div>
+        <div class="footer-social">
+            <h4>Социальные сети</h4>
+            <ul>
+                <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Контакты</h4>
+            <p><i class="fas fa-phone"></i> Телефон: +7 702 028 3358</p>
+            <p><i class="fas fa-envelope"></i> Электронная почта: info@eatlocal.kz</p>
+        </div>
+    </div>
+    <div class="footer-logo">
+        <img src="https://thumbs.dreamstime.com/b/creative-organic-vector-concept-recycled-paper-background-87347999.jpg" alt="Логотип" />
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2024 Eat Local Eat Fresh. Все права защищены.</p>
+    </div>
+</footer>
+
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+        // Ваш JavaScript-код для фильтра
+        const products = document.querySelectorAll('.product-card');
+        const checkboxes = document.querySelectorAll('.filters input[type="checkbox"]');
+        const priceRangeInput = document.querySelector('.filters input[type="range"]');
+        const priceRangeText = document.getElementById('price-range');
+
+        priceRangeInput.addEventListener('input', () => {
+            const minPrice = priceRangeInput.min;
+            const maxPrice = priceRangeInput.max;
+            const selectedPrice = priceRangeInput.value;
+            priceRangeText.textContent = `до ₸${selectedPrice}`;
+            filterProducts();
+        });
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', filterProducts);
+        });
+
+        function filterProducts() {
+            const selectedCategories = Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.nextSibling.textContent.trim());
+
+            const maxPrice = parseInt(priceRangeInput.value, 10);
+
+            products.forEach(product => {
+                const productCategory = product.querySelector('h3').textContent.trim();
+                const productPrice = parseInt(product.querySelector('.price').textContent.replace('₸', ''), 10);
+
+                const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(productCategory);
+                const matchesPrice = productPrice <= maxPrice;
+
+                if (matchesCategory && matchesPrice) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        filterProducts();
+    </script>
+<script>
+    // Обработчик для добавления товара в корзину
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const productCard = button.parentElement;
+            const productName = productCard.querySelector('h3').textContent;
+            const productPrice = productCard.querySelector('.price').textContent;
+            const productImage = productCard.querySelector('img').src;
+
+            // Получаем существующую корзину из localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Добавляем новый товар в корзину
+            cart.push({ name: productName, price: productPrice, image: productImage });
+
+            // Сохраняем корзину обратно в localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            alert(`${productName} добавлен(а) в корзину!`);
+        });
+    });
+</script>
+<script>
+    const priceRange = document.querySelector('input[type="range"]');
+    const priceText = document.getElementById('price-range');
+
+    priceRange.addEventListener('input', function() {
+        priceText.textContent = `${priceRange.value} - 2000`;
+    });
+</script>
+
+
+    </body>
+</html>

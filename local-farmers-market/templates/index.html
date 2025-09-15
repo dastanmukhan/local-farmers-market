@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat Fresh Eat Local</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff7e00, #4CAF50);
+            padding: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 36px;
+            margin: 0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        nav ul li {
+            display: inline-block;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #FFD700;
+        }
+
+        .hero {
+            background: url('https://buyfreshbuylocal.org/illinois/wp-content/uploads/sites/3/2020/04/Banner_Bunch_IL_FlatBase.png') no-repeat center center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero .container h2 {
+            font-size: 48px;
+            margin: 0;
+        }
+
+        .hero .container p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #FFD700;
+            color: #333;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #4CAF50;
+            color: #fff;
+        }
+
+        .section-food {
+            background-color: #f8f8f8;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .section-food h2 {
+            font-size: 32px;
+            color: #ff7e00;
+        }
+
+        .section-food p {
+            font-size: 16px;
+            color: #555;
+            margin: 20px 0;
+        }
+
+        .section-food img {
+            max-width: 100%;
+            margin-top: 20px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .grid-item {
+            background-color: #4CAF50;
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .grid-item:hover {
+            transform: scale(1.05);
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-bottom: 2px solid #fff;
+        }
+
+        .grid-item .city-name {
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Eat Fresh Eat Local</h1>
+            <nav>
+                <ul>
+                    <li><a >Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="producers.html">Producers</a></li>
+                    <li><a href="login.html">Contact</a></li>
+                    <li><a href="register.html">Register</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h2>Connecting You to Local Farmers</h2>
+                <p>Enjoy fresh, sustainable, and delicious food straight from local producers.</p>
+                <a href="producers.html" class="btn">Shop Now</a>
+            </div>
+        </section>
+
+        <section class="section-food">
+            <div class="container">
+                <h2>Your Trusted Guide to Local Food</h2>
+                <p>Eat Local Eat Fresh – your gateway to authentic flavors and farm-to-table freshness! 🌿🍴
+
+Our chapters serve as your guide to discovering the best local produce while celebrating the stories of farmers, ranchers, and culinary artisans. From vibrant food festivals to curated events, we bring communities together around the joy of local cuisine.
+
+Every participant—be it a farmer, market, restaurant, or grocer—pledges full transparency, so you always know the journey behind every ingredient on your plate.
+
+With Eat Local Eat Fresh, you’ll uncover meals that delight in freshness, inspire with flavor, and celebrate every bite.</p>
+                <p>Eat Local Eat Fresh – ваш билет в мир истинных вкусов и свежести! 🌿🍴
+
+Наши разделы – это путеводители по лучшим местным продуктам, которые рассказывают истории фермеров, ранчеров и кулинарных мастеров. Мы устраиваем яркие фестивали и встречи, где можно не только попробовать, но и почувствовать дух местной кухни.
+
+Участники – фермеры, рынки, рестораны и магазины – дают обещание полной прозрачности: вы всегда знаете, откуда пришел ваш продукт.
+
+С помощью наших гидов вы откроете для себя блюда, которые радуют свежестью, вдохновляют вкусом и дарят наслаждение каждой деталью.</p>
+                <img src="https://st2.depositphotos.com/6536962/9374/v/950/depositphotos_93748864-stock-illustration-eat-local-eat-fresh-concept.jpg" alt="Fresh Produce" width="200">
+
+            </div>
+        </section>
+
+        <section>
+            <div class="grid-container">
+                <div class="grid-item">
+                    <img src="https://dmb.aero/passengers/arrivals/welcome-taraz/1.jpg" alt="Тараз" class="city-image">
+                    <p class="city-name">Тараз</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://a.d-cd.net/4ef8329s-1920.jpg" alt="Караганда" class="city-image">
+                    <p class="city-name">Караганда</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://ortcom.kz/cache/imagine/main_page_full/uploads/posts/62d/e67/411/62de67411999b013564236.jpg" alt="АТЫРАУ" class="city-image">
+                    <p class="city-name">АТЫРАУ</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://cdn.nur.kz/images/1120/9d45dbf9c67d65ba.jpeg" alt="Нур-Султан" class="city-image">
+                    <p class="city-name">Нур-Султан</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://www.gov.kz/uploads/2020/10/30/e9cb3bb67fce4dc6c5c6688d680528c7_original.502287.jpeg" alt="Актобе" class="city-image">
+                    <p class="city-name">Актобе</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=883df5eb403d00ce9ecb5c1f5c417eef_l-5297681-images-thumbs&n=13" alt="Шымкент" class="city-image">
+                    <p class="city-name">Шымкент</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://vestikavkaza.ru/upload/2019-02-01/15490273745c54482e78e223.90068105.jpg" alt="Костанай" class="city-image">
+                    <p class="city-name">Костанай</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://avatars.mds.yandex.net/i?id=3992a1bbf358a509d8c48fb78ef8b5a5_l-5268626-images-thumbs&n=13" alt="Алматы" class="city-image">
+                    <p class="city-name">Алматы</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://qazaqgeography.kz/assets/media/oblast-abayskaya/abayskaya-oblast-2.jpg" alt="Семей" class="city-image">
+                    <p class="city-name">Семей</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://arnapress.kz/storage/articles/converted/111475.jpg" alt="Уральск" class="city-image">
+                    <p class="city-name">Уральск</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://cdn.nur.kz/images/1120/b95f8411948eebd4.jpeg" alt="Кызылорда" class="city-image">
+                    <p class="city-name">Кызылорда</p>
+                </div>
+                <div class="grid-item">
+                    <img src="https://agral.kz/wp-content/uploads/2023/02/DSC5876_141015.jpg" alt="Петропавловск" class="city-image">
+                    <p class="city-name">Петропавловск</p>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>

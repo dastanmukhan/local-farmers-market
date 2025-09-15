@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Local Food in Kazakhstan</title>
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+
+        /* Навигация */
+        nav {
+            background: #1b5e20;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            text-decoration: underline;
+        }
+
+        nav .cta-buttons a {
+            background: orange;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin-left: 15px;
+        }
+
+        nav .cta-buttons a:hover {
+            background: darkorange;
+        }
+
+        /* Заголовок */
+        header {
+            background: url('https://ceseedproduction.wordpress.com/wp-content/uploads/2013/12/u-s-farm.jpg') center / cover no-repeat;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        header h1 {
+            font-size: 60px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 15px 30px;
+            border-radius: 5px;
+        }
+
+        header p {
+            font-size: 20px;
+            margin-top: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        /* Основной контент */
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+            gap: 30px;
+        }
+
+        .filters {
+            flex: 1;
+            min-width: 300px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .filters h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #1b5e20;
+        }
+
+        .filters .section {
+            margin-bottom: 20px;
+        }
+
+        .filters .section h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .filters .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .filters .checkbox-group label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            background: #f4f4f4;
+            padding: 8px 12px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            transition: 0.3s;
+        }
+
+        .filters .checkbox-group label:hover {
+            background: #e0f7fa;
+            border-color: #1b5e20;
+        }
+
+        .filters .checkbox-group input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .map {
+            flex: 2;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Результаты */
+        .results {
+            flex: 1 1 100%;
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .results h2 {
+            margin-bottom: 15px;
+            color: #1b5e20;
+        }
+
+        .results .total {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .results .result {
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .results .result:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: orange;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Навигация -->
+<nav>
+    <ul>
+        <li><a href="market.html">Find Local Food</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="producers.html">Producers</a></li>
+    </ul>
+    <div class="cta-buttons">
+        <a href="index.html">Newsletter</a>
+        <a href="login.html">Partner Login</a>
+    </div>
+</nav>
+<!-- Заголовок -->
+<header>
+    <div>
+        <h1>Find Local Food in Kazakhstan</h1>
+        <p>Support your local farmers and enjoy fresh, organic products!</p>
+    </div>
+</header>
+
+<!-- Основной контент -->
+<div class="content">
+    <!-- Фильтры -->
+    <div class="filters">
+        <h2>Search Near You</h2>
+
+        <!-- Тип продуктов -->
+        <div class="section">
+            <h3>Product Type</h3>
+            <div class="checkbox-group">
+                <label><input type="checkbox" value="Meat" class="product"> Meat</label>
+                <label><input type="checkbox" value="Fruits" class="product"> Fruits</label>
+                <label><input type="checkbox" value="Vegetables" class="product"> Vegetables</label>
+                <label><input type="checkbox" value="Dairy" class="product"> Dairy</label>
+                <label><input type="checkbox" value="Fish" class="product"> Fish</label>
+        <label><input type="checkbox" value="Grains" class="product"> Grains</label>
+        <label><input type="checkbox" value="Poultry" class="product"> Poultry</label>
+        <label><input type="checkbox" value="Eggs" class="product"> Eggs</label>
+        <label><input type="checkbox" value="Herbs" class="product"> Herbs</label>
+        <label><input type="checkbox" value="Bakery" class="product"> Bakery</label>
+        <label><input type="checkbox" value="Honey" class="product"> Honey</label>
+        <label><input type="checkbox" value="Nuts" class="product"> Nuts</label>
+        <label><input type="checkbox" value="Spices" class="product"> Spices</label>
+        <label><input type="checkbox" value="Oil" class="product"> Oil</label>
+        <label><input type="checkbox" value="Beverages" class="product"> Beverages</label>
+            </div>
+        </div>
+        <button id="search-btn">Find</button>
+    </div>
+
+    <!-- Карта -->
+    <div class="map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11487764.65162557!2d61.23302924147454!3d48.01957309486544!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x42458123507d22b5%3A0x720ed4d0e5d6ba33!2sKazakhstan!5e0!3m2!1sen!2sus!4v1699497326230!5m2!1sen!2sus"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+</div>
+
+<!-- Результаты поиска -->
+<div class="results">
+    <h2>Search Results</h2>
+    <div class="total">Total: <span id="total-results">0</span></div>
+    <div id="results-list">
+        <!-- Результаты будут добавлены через JavaScript -->
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2024 Find Local Food. Designed with ❤️ for Kazakhstan. <a href="#">Privacy Policy</a></p>
+</footer>
+
+<script>
+    // Список компаний
+    const companies = [
+        { name: "Rodina Agricultural Company", location: "Akmola Region", type: "Meat" },
+        { name: "Agrofirma TNK", location: "Kostanay Region", type: "Fruits" },
+        { name: "KazBeef", location: "Akmola Region", type: "Meat" },
+        { name: "Zarechnoye Farm 1", location: "Almaty Region", type: "Dairy" },
+        { name: "Zarechnoye Farm 2", location: "Almaty Region", type: "Vegetables" },
+        { name: "Agrocomplex Zhetisu", location: "Almaty Region", type: "Fruits" },
+        { name: "Olzha Agro", location: "Kostanay Region", type: "Meat" },
+        { name: "Green Land Alatau", location: "Almaty Region", type: "Dairy" },
+        { name: "Aktyk Agrofirm", location: "South Kazakhstan Region", type: "Vegetables" },
+        { name: "KZ MEET",  type: "meat" },
+        { name: "Easton Farmers' Market", location: "Easton", type: "Vegetables" },
+        { name: "Easton Public Market", location: "Easton", type: "Dairy" },
+        { name: "Altyn Alma", location: "Almaty Region", type: "Fruits" },
+        { name: "Aral Fish", location: "Kyzylorda Region", type: "Fish" },
+        { name: "Shymkent Eggs", location: "South Kazakhstan Region", type: "Eggs" },
+        { name: "Agrofirm Kyzyl-Zhar", location: "North Kazakhstan Region", type: "Fruits" },
+        { name: "Tulpar Oil", location: "Akmola Region", type: "Oil" },
+        { name: "Zhana-Talap Fruits", location: "Zhambyl Region", type: "Fruits" },
+        { name: "Kapchagay Fish Farm", location: "Almaty Region", type: "Fish" },
+        { name: "Sunflower Agro", location: "East Kazakhstan Region", type: "Oil" },
+        { name: "Nur Eggs", location: "Atyrau Region", type: "Eggs" },
+        { name: "Saryagash Orchards", location: "South Kazakhstan Region", type: "Fruits" },
+        { name: "Caspian Fish Company", location: "Mangystau Region", type: "Fish" },
+        { name: "Altai Oils", location: "East Kazakhstan Region", type: "Oil" },
+        { name: "Green Fresh Eggs", location: "Kostanay Region", type: "Eggs" },
+        { name: "Zharkent Fruits", location: "Almaty Region", type: "Fruits" },
+        { name: "Tengiz Fishery", location: "Atyrau Region", type: "Fish" },
+        { name: "Orleu Oils", location: "West Kazakhstan Region", type: "Oil" },
+        { name: "Happy Chick Eggs", location: "Karaganda Region", type: "Eggs" }
+
+    ];
+
+    // Функция поиска и отображения результатов
+    document.getElementById('search-btn').addEventListener('click', () => {
+        const selectedProducts = Array.from(document.querySelectorAll('.product:checked')).map(checkbox => checkbox.value);
+        const results = companies.filter(company => selectedProducts.includes(company.type));
+
+        // Очистить предыдущие результаты
+        const resultsList = document.getElementById('results-list');
+        resultsList.innerHTML = '';
+
+        // Обновить общее количество
+        document.getElementById('total-results').textContent = results.length;
+
+        // Добавить новые результаты
+        results.forEach(company => {
+            const resultItem = document.createElement('div');
+            resultItem.classList.add('result');
+            resultItem.textContent = `${company.name} - Location: ${company.location}`;
+            resultsList.appendChild(resultItem);
+        });
+    });
+</script>
+
+</body>
+</html>

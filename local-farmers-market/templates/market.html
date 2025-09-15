@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eat local Eat fresh</title>
+    <style>
+        /* Основные стили */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8e1; /* Светлый оранжевый фон */
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease;
+        }
+
+        header {
+            background-color: #ff9800; /* Ярко-оранжевый */
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .container {
+            display: flex;
+            padding: 20px;
+        }
+
+        aside.filters {
+            width: 200px;
+            padding: 20px;
+            background-color: #ffcc80; /* Светлый оранжевый */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        .product-list {
+            flex-grow: 1;
+            margin-left: 20px;
+        }
+
+        .products {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out;
+            border: 2px solid #4caf50; /* Зеленая рамка */
+        }
+
+        .product-card img {
+            width: 250px; /* Единый размер изображений */
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            background-color: #ffecb3; /* Светлый желто-оранжевый */
+        }
+
+        .add-to-cart {
+            background-color: #4caf50; /* Зеленая кнопка */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 14px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background-color: #388e3c; /* Более насыщенный зеленый при наведении */
+        }
+
+        .footer-logo {
+            text-align: center; /* Центрируем логотип */
+            margin-top: 20px;  /* Отступ сверху */
+        }
+
+        .footer-logo img {
+            width: 150px; /* Ширина логотипа */
+            height: auto; /* Автоматическая высота для сохранения пропорций */
+            border-radius: 10px; /* Скругленные углы (опционально) */
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Eat local Eat fresh</h1>
+        <div class="theme-switcher">
+            <button id="toggle-theme" onclick="window.location.href='/admin.html'">ADMIN</button>
+            <button id="cart-button" onclick="window.location.href='delivery.html'">Корзина</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <aside class="filters">
+            <h3>Категории</h3>
+            <label><input type="checkbox"> Овощи</label>
+            <label><input type="checkbox"> Фрукты</label>
+            <h3>Цена</h3>
+            <input type="range" min="100" max="2000" step="50">
+            <p>Цена: <span id="price-range">100 - 2000</span></p>
+        </aside>
+
+        <main class="product-list">
+            <h2>Популярные товары</h2>
+            <div class="products">
+
+                {% for item in items %}
+                    <div class="product-card">
+                        <img src="{{ item[3] }}" alt="{{ item[1] }}"> <!-- item[4] - это URL изображения, item[1] - это название товара -->
+                        <h3>{{ item[1] }}</h3> <!-- item[1] - это название товара -->
+                        <p>{{ item[4] }}</p> <!-- item[2] - описание товара -->
+                        <p class="price">₸ {{ item[2] }}</p> <!-- item[3] - цена товара -->
+                        <button class="add-to-cart">Добавить в корзину</button>
+                    </div>
+                {% endfor %}
+            </div>
+        </main>
+    </div>
+<script>
+        // Фильтрация товаров
+        const products = document.querySelectorAll('.product-card');
+        const checkboxes = document.querySelectorAll('.filters input[type="checkbox"]');
+        const priceRangeInput = document.getElementById('priceRange');
+        const priceRangeText = document.getElementById('price-range');
+
+        priceRangeInput.addEventListener('input', () => {
+            const selectedPrice = priceRangeInput.value;
+            priceRangeText.textContent = `до ₸${selectedPrice}`;
+            filterProducts();
+        });
+
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', filterProducts);
+        });
+
+        function filterProducts() {
+            const selectedCategories = Array.from(checkboxes)
+                .filter(checkbox => checkbox.checked)
+                .map(checkbox => checkbox.value);
+
+            const maxPrice = parseInt(priceRangeInput.value, 10);
+
+            products.forEach(product => {
+                const productCategory = product.getAttribute('data-category');
+                const productPrice = parseInt(product.querySelector('.price').textContent.replace('₸', ''), 10);
+
+                const matchesCategory = selectedCategories.length === 0 || selectedCategories.includes(productCategory);
+                const matchesPrice = productPrice <= maxPrice;
+
+                product.style.display = matchesCategory && matchesPrice ? 'block' : 'none';
+            });
+        }
+
+        // Инициализация фильтрации
+        filterProducts();
+
+        // Добавление в корзину
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                const productCard = button.parentElement;
+                const productName = productCard.querySelector('h3').textContent;
+                const productPrice = productCard.querySelector('.price').textContent;
+                const productImage = productCard.querySelector('img').src;
+
+                // Получаем существующую корзину из localStorage
+                let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+                // Проверяем, есть ли товар в корзине
+                const existingItem = cart.find(item => item.name === productName);
+                if (existingItem) {
+                    alert(`${productName} уже находится в корзине!`);
+                } else {
+                    // Добавляем новый товар в корзину
+                    cart.push({ name: productName, price: productPrice, image: productImage });
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    alert(`${productName} добавлен(а) в корзину!`);
+                }
+            });
+        });
+    </script>
+<script>
+    // Обработчик для добавления товара в корзину
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', () => {
+            const productCard = button.parentElement;
+            const productName = productCard.querySelector('h3').textContent;
+            const productPrice = productCard.querySelector('.price').textContent;
+            const productImage = productCard.querySelector('img').src;
+
+            // Получаем существующую корзину из localStorage
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+            // Добавляем новый товар в корзину
+            cart.push({ name: productName, price: productPrice, image: productImage });
+
+            // Сохраняем корзину обратно в localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            alert(`${productName} добавлен(а) в корзину!`);
+        });
+    });
+</script>
+<script>
+    const priceRange = document.querySelector('input[type="range"]');
+    const priceText = document.getElementById('price-range');
+
+    priceRange.addEventListener('input', function() {
+        priceText.textContent = `${priceRange.value} - 2000`;
+    });
+</script>
+</body>
+</html>

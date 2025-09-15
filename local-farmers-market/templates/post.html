@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ваш заказ в пути</title>
+    <style>
+        /* Глобальный стиль */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF9800, #4CAF50);
+            animation: gradientShift 6s infinite;
+            color: white;
+            overflow: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background: linear-gradient(135deg, #FF9800, #4CAF50); }
+            50% { background: linear-gradient(135deg, #FF6F00, #388E3C); }
+            100% { background: linear-gradient(135deg, #FF9800, #4CAF50); }
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .navbar a:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Контейнер */
+        .container {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px 40px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            position: relative;
+            margin-top: 80px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Карта */
+        .map {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            background: url('https://kolesa-photos.kcdn.online/kolesa-read/49fd5806a4f4b3aa149138f72be8fc6b7c5a362a-full.png') no-repeat center center;
+            background-size: cover;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .pin {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff5722;
+            border: 5px solid white;
+            border-radius: 50%;
+            top: 50%;
+            left: 0;
+            animation: movePin 5s linear infinite;
+        }
+
+        @keyframes movePin {
+            0% { left: 0%; }
+            50% { left: 50%; }
+            100% { left: 100%; }
+        }
+
+        /* Таймер */
+        .timer-circle {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: conic-gradient(#4CAF50 0% 75%, rgba(255, 255, 255, 0.2) 75% 100%);
+            border-radius: 50%;
+            animation: spin 5s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+        }
+
+        .timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 36px;
+            font-weight: bold;
+            color: white;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Статус */
+        .status {
+            font-size: 18px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Курьерская информация */
+        .courier-info {
+            margin: 20px 0;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .courier-info strong {
+            color: #FFEB3B;
+        }
+
+        /* Кнопки */
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .button {
+            flex: 1;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            color: white;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            background: linear-gradient(90deg, #FF9800, #FF5722);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.5);
+        }
+
+        .button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 87, 34, 0.7);
+        }
+
+        .confirm {
+            background: linear-gradient(90deg, #4CAF50, #388E3C);
+        }
+
+        .review {
+            background: linear-gradient(90deg, #FF9800, #FF5722);
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигационная панель -->
+    <div class="navbar">
+        <a href="producers.html">Producer</a>
+        <a href="market.html">Market</a>
+
+    </div>
+
+    <!-- Контент -->
+    <div class="container">
+        <div class="map">
+            <div class="pin"></div>
+        </div>
+        <div class="timer-circle">
+            <div class="timer-text" id="timer-text">05:00</div>
+        </div>
+        <div class="status">
+            Ваш заказ в пути! Ориентировочное время прибытия через <strong>5 минут</strong>.
+        </div>
+        <div class="courier-info">
+            <strong>Курьер:</strong> Аслан Нурланов<br>
+            <strong>Рейтинг:</strong> 4.9/5<br>
+            <strong>Контакт:</strong> +7 701 123 45 67
+        </div>
+        <div class="buttons">
+            <button class="button confirm" onclick="confirmDelivery()">Получил</button>
+            <button class="button review" onclick="leaveReview()">Оставить отзыв</button>
+        </div>
+    </div>
+
+    <script>
+        // Таймер
+        let totalSeconds = 5 * 60; // 5 минут
+        const timerText = document.getElementById('timer-text');
+
+        function updateTimer() {
+            if (totalSeconds > 0) {
+                totalSeconds--;
+                const minutes = Math.floor(totalSeconds / 60);
+                const seconds = totalSeconds % 60;
+                timerText.innerHTML = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            } else {
+                timerText.innerHTML = "Доставлено!";
+            }
+        }
+
+        setInterval(updateTimer, 1000);
+
+        function confirmDelivery() {
+            alert("Спасибо за подтверждение!");
+        }
+
+        function leaveReview() {
+            alert("Поделитесь вашим мнением!");
+        }
+    </script>
+</body>
+</html>
